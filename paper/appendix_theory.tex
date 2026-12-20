@@ -1,0 +1,128 @@
+\subsection{Centring, competition and retrieval}
+
+\paragraph{Two rankings.}
+Let \(x\in\mathbb R^{1\times d}\) be the checkpoint-normalised image
+representation and \(W=[w_1,\ldots,w_D]\) the encoder with \(D=49{,}152\)
+columns. Write \(\beta=b_{\rm enc}\), \(c=b_{\rm dec}\), and
+let \(\mu\) be the discovery mean, held fixed on both splits. For a
+bank \(V\) and a row of effective intercepts \(h\), set
+\[
+ z(x)=(x-\mu)V+h,\qquad
+ s_j(x)=\max(0,z_j(x))\,\mathbf{1}\{j\in{\rm TopK}_{64}(z(x))\}.
+\]
+The gate ranks units within each image, using a fixed rule for equal
+values. Only strictly positive retained values count as firings.
+For \(V=W\), the native preactivation is \(xW+\beta-cW\). Put
+\(\delta=\mu-c\). For \(V=QW\) the four intercepts in order are
+\[
+ \beta,\qquad \beta+\delta V,\qquad \beta+uV,\qquad \beta+\delta W,
+ \qquad \|u\|_2=\|\delta\|_2 .
+\]
+The last arm keeps each original intercept attached to its unit.
+The unrotated comparisons use \(V=W\) and the first two intercepts.
+
+For fixed \(V\), subtracting two images' preactivations cancels \(h\).
+Thus retrieval using raw \(z_j\) is invariant in exact arithmetic,
+including ties. In contrast, the margin between units \(j\) and \(\ell\)
+contains \(h_j-h_\ell\). Changing the centre can change both competition
+and positivity. Among images that remain positive for a unit, its order
+is preserved. Changes in its gated ranking come from entering or leaving
+the positive set.
+
+\paragraph{Fixed coverage.}
+Work on one split with \(n=Cm\) images, \(C=10\), and target indicators
+\(y_i\) summing to \(m\). For one unit rank the images by decreasing
+\(s_i\), its gated response on image \(i\). If the \(m\)-th value is
+\(v\), assign weight \(p_i=1\) above \(v\), zero below, and
+\((m-A)/B\) at \(v\), where \(A\) values exceed \(v\) and \(B\) equal
+it. This averages over uniform choices within the boundary tie,
+including a tie at zero. With \(H=\sum_i p_i y_i\) and \(\sum_i p_i=m\),
+\[
+ J_{\rm fix}=\frac{H}{m}-\frac{m-H}{n-m}
+ =\frac{H/m-1/C}{1-1/C}.
+\]
+Here \(H/m\) is expected precision at \(m\) over tie resolution.
+A uniform size-\(m\) subset has expected precision \(1/C\).
+This baseline gives no calibration for maximising over units.
+The discovery maximiser for each target and rule is frozen, breaking
+unit ties by lowest index. Fixed coverage reranks the held-out images
+for that unit without labels, so the evaluation is transductive.
+
+\paragraph{Exact limits from the firing set.}
+Let \(r\) be the number of positive responses and \(t\) the number
+on target images. The binary firing score is
+\(J_{\rm bin}=t/m-(r-t)/(n-m)\). Define
+\(F(q)=(q/m-1/C)/(1-1/C)\).
+For every unit, conditional only on its firing set,
+\[
+\begin{array}{ll}
+ r\le m: &
+ \displaystyle J_{\rm fix}=\frac{n-m}{n-r}J_{\rm bin}
+ \ \le\ \frac{r(n-m)}{m(n-r)},\\[6pt]
+ r\ge m: &
+ \displaystyle F\bigl(\max(0,m-r+t)\bigr)
+ \ \le\ J_{\rm fix}\ \le\ F\bigl(\min(m,t)\bigr).
+\end{array}
+\]
+For \(r\le m\) all positives enter, and the zero tie contributes
+\((m-r)(m-t)/(n-r)\) additional hits. Substitution gives the identity,
+with the upper bound attained at \(t=r\). For \(r\ge m\) the budget
+can include at most \(t\) targets and at most \(r-t\) other images.
+Putting either group first attains the corresponding endpoint over
+arbitrary positive rankings. Fractional ties average feasible hit counts.
+These are limits for a single response vector. They do not assert that
+varying the centre realises every ordering.
+
+At \(r=m\) both rules coincide. At \(r=n\), the binary score is zero
+and the fixed score ranges from \(-1/(C-1)\) to \(1\), with zero for
+a constant response. Thus density alone cannot determine the retrieval
+effect. The formulas apply separately on each split, even to a selected
+unit. The sparse rule maximises binary score over discovery units with
+\(r\le m\), including silent units. Its strict held-out score is the
+same unit's held-out binary score multiplied by
+\(\mathbf{1}\{r_{\rm test}\le m\}\), without reselection.
+
+\subsection{What orthogonal randomisation preserves}\label{app:rotation}
+
+Condition on the images, labels, splits and fitted parameters. Take
+\(Q\) Haar on the orthogonal group, independent of these quantities.
+Then \(V^\top V=W^\top W\). For any two fixed equal-length offsets
+\(e,f\), a reflection \(R\) interchanging them by right multiplication
+exists (use the identity if equal). Since \(RQ\) has the law of \(Q\),
+\((eQW,fQW)\) is exchangeable. Adding the same fixed \(\beta\) preserves
+this statement even if \(\beta\) and \(W\) were learned together.
+For random \(u\) the argument conditions on \(u\) and requires that
+\(Q\) remain Haar given it. Equal norms alone do not ensure this for
+an offset chosen using \(Q\).
+
+\paragraph{Why the score need not be exchangeable.}
+Let \(X\) stack the rows \(x-\mu\) from both splits. The scores also
+use \(XQW\), which becomes \(XRQW\) in the swap argument. For example,
+for a fixed column \(j\) and row \(X_i\), isotropy gives
+\[
+ \mathbb E_Q[(X_i Qw_j)(eQw_j)]
+ =\frac{\|w_j\|_2^2}{d}\,X_i e^\top ,
+\]
+since the second moment matrix of \(Qw_j\) is scalar with trace
+\(\|w_j\|_2^2\). This dependence can differ by image and label even
+when the discovery rows sum to zero. A sufficient condition for the
+same swap to work for the whole paired pipeline is \(XR=X\).
+For a random panel one can instead use joint invariance of the
+labelled residuals under \(X\mapsto XR\) conditional on the offsets
+and fitted parameters, with independent Haar \(Q\). Neither symmetry
+follows from centring. In particular \(\delta\) uses the discovery
+data, and the frozen \(\beta+\delta W\) arm does not rotate its offset
+with the bank.
+
+\paragraph{A one-dimensional check.}
+Take two equally sized classes with residuals \(+1\) on targets and
+\(-1\) elsewhere, one unit with \(W=1\), \(\beta=0\), and one gate slot.
+Use the same class pattern on both splits. Haar \(Q\) is a fair sign.
+For offsets \(+1,-1\) the two response vectors have entries
+\(\max(0,(X_i+1)Q)\) and \(\max(0,(X_i-1)Q)\).
+The paired fixed scores are \((1,0)\) for \(Q=1\) and \((0,-1)\)
+for \(Q=-1\). The intercepts are exchangeable and the scores are not.
+Thus paired draws estimate a conditional mean difference over the
+specified randomisation. A swap test would need additional symmetry.
+The learned orientation is a fitted comparator, with no assumption
+that it is another Haar draw.

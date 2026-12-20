@@ -1,0 +1,112 @@
+\subsection{Count-matched comparison at two centres}
+\label{app:count-matched}
+
+\paragraph{Selection and evaluation.}
+Fix a native or rotated bank \(V\), a target class and one scoring rule.
+At each centre maximise the discovery score over units, resolving
+ties by lowest unit index. Write \(a\) for the winner at the discovery
+mean \(A\) and \(b\) for the winner at the decoder bias \(B\).
+Evaluate each index at each centre without reselection.
+All quantities below use the same \(n\) held-out images, with target
+indicators \(y_i\) and \(0<m=\sum_i y_i<n\). For inclusion weights
+\(p_i\in[0,1]\), write
+\[
+ J(p)=\frac{\sum_i y_i p_i}{m}
+      -\frac{\sum_i(1-y_i)p_i}{n-m}.
+\]
+Assignments use the known retrieval budget where applicable and
+require no individual held-out labels.
+
+\paragraph{Assignments and ties.}
+Let \(T_k(v)\) denote inclusion weights for the largest \(k\) entries
+of \(v\), with \(T_0(v)=0\). For \(1\le k\le n\), if \(u\) entries
+exceed the \(k\)-th largest value and \(d\) equal it, assign weight
+one above, \((k-u)/d\) at and zero below that value. This gives
+the expected assignment under uniform sampling without replacement
+within the tie. Linearity gives the corresponding expected score.
+
+For centre \(o\) and unit \(j\), let \(s\) be its vector of gated
+responses, \(r=\#\{i:s_i>0\}\), and \(v_i=(x_i-\mu)V_j\) for column
+\(V_j\). The within-image TopK gate uses its fixed unit tie rule
+before we count positives. Across images the preactivation differs
+from \(v\) by a constant for this unit. We use one shared projection
+vector at both centres, preserving even raw ties. Define actual
+weights \(p\) and reference weights \(q\) by
+\[
+\begin{array}{c|cc}
+ &p&q\\ \hline
+ \text{binary}&\mathbf{1}\{s>0\}&T_r(v)\\[2pt]
+ \text{fixed},\ r\ge m&T_m(s)&T_m(v)\\[2pt]
+ \text{fixed},\ r<m&T_m(s)&
+ T_r(v)+\dfrac{m-r}{n-r}\bigl(\mathbf{1}-T_r(v)\bigr).
+\end{array}
+\]
+In the last row, conditional on any resolved raw top \(r\), each
+remaining image receives a slot with probability \((m-r)/(n-r)\).
+Averaging gives the displayed formula even for a fractional cutoff.
+The actual assignment fills from the zero tie in precisely this way
+after retaining all positives. At \(r=0\) both fixed assignments
+are uniform. At \(r=n\) both binary assignments are all ones.
+Raw selection imposes no positivity threshold on \(v\).
+
+\paragraph{Averaging both orders.}
+Set \(S(o,j)=J(p)\), \(R(o,j)=J(q)\) and \(D(o,j)=S(o,j)-R(o,j)\).
+Write \(\Delta X_j=X(B,j)-X(A,j)\) and
+\(w_o=S(o,b)-S(o,a)\). Replacing the winner first passes through
+\((A,b)\). Changing the centre first passes through \((B,a)\).
+Telescoping along each path gives
+\[
+ S(B,b)-S(A,a)
+ =w_A+\Delta R_b+\Delta D_b
+ =\Delta R_a+\Delta D_a+w_B .
+\]
+Taking the arithmetic mean yields the exact terms in
+Section~\ref{sec:count-matched},
+\[
+ U=\tfrac12(w_A+w_B),\quad
+ F=\tfrac12(\Delta R_a+\Delta R_b),\quad
+ G=\tfrac12(\Delta D_a+\Delta D_b).
+\]
+If \(a=b\), count that index twice and \(U=0\).
+For either rule identical counts imply \(\Delta R_j=0\).
+For fixed coverage equality of the truncated counts
+\(\min(r,m)\) suffices. Different truncated counts can also give
+equal scores, and opposite changes can cancel across winners.
+
+\paragraph{Equal-mass bound.}
+Within a cell the two assignments have equal mass, \(r\) for binary
+and \(m\) for fixed coverage. Thus the positive and negative parts
+of \(p-q\) each have mass \(L(o,j)=\tfrac12\sum_i|p_i-q_i|\).
+This is measured in image slots. For hard assignments it counts
+images replaced. Since the target subset can capture at most either
+part's full mass, with \(K=1/m+1/(n-m)\) we have
+\[
+ |D(o,j)|=K\left|\sum_i y_i(p_i-q_i)\right|\le K L(o,j),
+ \quad
+ |G|\le\frac K2\sum_{o\in\{A,B\}}\bigl[L(o,a)+L(o,b)\bigr].
+\]
+The second inequality follows by the triangle inequality. Equal mass
+is needed only within each cell. A zero gap can conceal replacements
+among images of the same class.
+
+\paragraph{Illustration with two retrieval slots.}
+Suppose the same unit wins twice among ten classes of two images
+each. In descending raw order the targets rank first and third.
+At \(A\) only the first image fires. Both assignments retrieve it
+and share the second slot across the other 19 images, giving
+\(1/2+1/38-1/19=9/19\).
+At \(B\) suppose the first and third images fire while a competitor
+keeps the unit out on the second. The reference takes ranks one
+and two, scoring \(1/2-1/18=4/9\). TopK takes both targets, scoring
+one. Hence \(U=0\), \(F=4/9-9/19=-5/171\) and \(G=5/9\).
+The rate term opposes the total gain of \(10/19\), and the single
+slot exchanged at \(B\) attains the bound.
+
+\paragraph{Scope.}
+The reference borrows each observed firing count from TopK.
+Matching units separately need not respect the joint constraint of
+64 slots per image. The rate term depends on where targets fall in
+the raw ranking, and changing the count can also change the gap.
+Averaging the two paths shares any dependence on ordering equally.
+Neither this convention nor the reference identifies separate
+causal effects of competition, positivity or winner selection.

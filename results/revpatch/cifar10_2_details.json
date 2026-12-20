@@ -1,0 +1,13 @@
+{
+  "token": "patch",
+  "layer": 2,
+  "panel": "cifar10",
+  "delta_norm": 18.63376808166504,
+  "bias_sd": 0.013017849065363407,
+  "effective_sd": 0.36890214681625366,
+  "norm_mean": 0.8651508688926697,
+  "norm_sd": 0.04867592081427574,
+  "x_hash": "004b6ce67ac8cd699d593b621263125d3092bb9861a48d94ea0cdfb736a4c750",
+  "max_affine_error": null,
+  "max_norm_error": 2.384185791015625e-07
+}

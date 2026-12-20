@@ -1,0 +1,50 @@
+\subsection{Can one feature serve both centres?}
+
+We designed this exploratory comparison after seeing results on the same
+25,000 images. For each class and bank, we compare four ways to select a feature. We maximise discovery fixed-coverage \(J\) at \(A\), at
+\(B\), or across both centres using their arithmetic mean or minimum.
+The mean rewards average performance even if one score is low.
+The minimum prioritises the weaker endpoint. Ties, including zeros,
+go to the lowest index. The separate endpoint searches chose the same
+feature in \(5.9\%\) of rotated and \(70.0\%\) of native selections.
+
+The main outcome for this follow-up was held-out \(J\) at the midpoint \(C\), with
+intercept \(\beta+0.5\delta V\). We never searched there. For the secondary
+outcome we took the lower of each selected feature's two endpoint test
+scores before averaging. We weighted cells equally.
+
+In rotated banks (Table~\ref{tab:midpoint}) both joint rules improved both outcomes over selection
+at \(A\), sacrificing performance at \(A\). Relative to selection at
+\(B\), the mean barely changed midpoint performance (\(+0.0012\),
+SE \(0.0010\)) and raised the lower score (\(+0.0377\), SE \(0.0010\)).
+The minimum lost ground at the midpoint (\(-0.0243\), SE \(0.0012\))
+but raised the lower score more (\(+0.0620\), SE \(0.0010\)). This improvement in the lower score held in all 24 rotated cell means.
+Paired Monte Carlo SEs reflect rotation variability alone.
+
+In native banks, both joint rules beat \(A\) on both outcomes
+and \(B\) on the lower score. Only the mean beat \(B\) at \(C\).
+These native comparisons are descriptive. Interpolation within banks leaves robustness to other
+shifts open.
+
+\begin{table}[!ht]
+\centering
+\caption{Mean test fixed-coverage \(J\) by discovery rule. \(C\) is the
+unsearched midpoint. Lower averages the worse endpoint for each choice.}
+\label{tab:midpoint}
+\small
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Bank & Rule & \(A\) & \(B\) & \(C\) & Lower \\
+\midrule
+Rotated & \(A\) & 0.1825 & 0.0628 & 0.1043 & 0.0529 \\
+ & \(B\) & 0.0523 & 0.2736 & 0.2181 & 0.0520 \\
+ & Mean & 0.1071 & 0.2450 & 0.2193 & 0.0897 \\
+ & Minimum & 0.1232 & 0.1694 & 0.1938 & 0.1140 \\
+\midrule
+Native & \(A\) & 0.4197 & 0.4002 & 0.4131 & 0.3790 \\
+ & \(B\) & 0.3866 & 0.4419 & 0.4295 & 0.3841 \\
+ & Mean & 0.4127 & 0.4326 & 0.4315 & 0.4034 \\
+ & Minimum & 0.4085 & 0.4298 & 0.4273 & 0.4056 \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,13 @@
+{
+  "token": "patch",
+  "layer": 11,
+  "panel": "eurosat",
+  "delta_norm": 8.466022491455078,
+  "bias_sd": 0.023126307874917984,
+  "effective_sd": 0.23273146152496338,
+  "norm_mean": 0.8271629810333252,
+  "norm_sd": 0.03901565819978714,
+  "x_hash": "cf7cb3db0ca008d011afe70e701e91bef285aea1085631e1b2280c4f0d92afbd",
+  "max_affine_error": null,
+  "max_norm_error": 1.7881393432617188e-07
+}

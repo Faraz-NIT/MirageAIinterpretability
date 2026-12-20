@@ -1,0 +1,32 @@
+{
+  "gpu": "Tesla T4",
+  "python": "3.13.16",
+  "torch": "2.11.0+cu130",
+  "cuda": "13.0",
+  "numpy": "2.1.3",
+  "scipy": "1.16.3",
+  "commands": [
+    [
+      "world.py",
+      "--out",
+      "results/world",
+      "--device",
+      "cuda",
+      "--seeds",
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "--epochs",
+      "70"
+    ]
+  ],
+  "source_sha256": {
+    "world.py": "040f48b7c4eb62853f575fd39043bad1a7ebb22134550befa7c1b57819dbd970"
+  },
+  "completed": 1,
+  "seconds": 128.65924763679504
+}

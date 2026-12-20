@@ -1,0 +1,41 @@
+{
+  "dataset": "eurosat",
+  "seed": 723813,
+  "per_class_per_half": 500,
+  "classes": [
+    "AnnualCrop",
+    "Forest",
+    "HerbaceousVegetation",
+    "Highway",
+    "Industrial",
+    "Pasture",
+    "PermanentCrop",
+    "Residential",
+    "River",
+    "SeaLake"
+  ],
+  "sources": {
+    "eurosat": {
+      "url": "https://huggingface.co/datasets/timm/eurosat-rgb/resolve/b4e28552cd5f3932b6abc37eb20d3e84901ad728/data/train-00000-of-00001.parquet",
+      "sha256": "ae8a233b3d5ffd2c8197ebe1f6841b3ff10e44c25300af9c34bb6c3bf20b40cb"
+    }
+  },
+  "source_rows": 16200,
+  "duplicate_rows": 0,
+  "historical_matches": 0,
+  "eligible_by_class": [
+    1791,
+    1787,
+    1799,
+    1505,
+    1492,
+    1195,
+    1481,
+    1863,
+    1460,
+    1827
+  ],
+  "kept": 10000,
+  "row_id_sha256": "404e40bf870c2109c4d6151b7695ac1e9673fa2f36c2187251cb113d1feaa542",
+  "rgb_sha256": "a3fd378fd7d08b995477a4be81c8014fd6cd36a34230808f399fbcf6af56631a"
+}

@@ -1,0 +1,78 @@
+\subsection{How strongly do selected features respond to a change in a glyph?}
+
+A feature can assign its entire response share to one factor even when its only
+response is arbitrarily small. Requiring it to fire on seven discovery images
+does little to distinguish small changes from large ones. We replaced both the
+share and the firing cutoff with two signed contrasts. One measures how much
+activation changes, the other how often a feature switches on or off.
+
+\paragraph{Saved study.}
+The 3,072 images cover every combination of shape, colour, size, horizontal
+position, vertical position and background (four levels each except three
+sizes). Each glyph fits inside one $8\times8$ patch of a $32\times32$ image.
+A vision transformer trained on 1,690 images to predict all six factors
+provided 64-dimensional representations. For vision seeds 2 through 6 we
+reused five sparse autoencoder fits per seed and their untrained counterparts
+without refitting. We also projected the representations, centred by their
+training mean, onto banks of 512 independent Gaussian directions normalised
+to unit length. All banks retain the 16 largest preactivations per image,
+rectify them and set the rest to zero.
+
+\paragraph{Scoring and selection.}
+Separately on 614 discovery and 768 test images, we formed every unordered
+pair differing only in factor $k$, including nonadjacent levels. In the order
+above, discovery pair counts were $(189,182,131,193,180,171)$ and test counts
+were $(303,285,190,294,299,287)$. For feature $j$, let $D_{jk}$ be the mean
+absolute difference in activation across these pairs. The response size score is
+\[
+ S_{jk}=\frac{D_{jk}-\frac{1}{5}\sum_{\ell\ne k}D_{j\ell}}{r},
+ \qquad
+ r=\left(\frac{\sum_{a\in\mathrm{discovery}}\sum_{j=1}^{512}h_{aj}^{2}}
+ {614\cdot512}\right)^{1/2},
+\]
+where $h_{aj}$ is the activation on image $a$. Both splits use the same
+discovery root mean square (RMS), including zeros. This removes a common
+scale factor but remains sensitive to rescaling one feature. For the binary
+score we replaced activations by $\mathbf{1}[h_{aj}>0]$ and set the divisor
+to one, so each $D_{jk}$ is the fraction of pairs that switch firing status.
+
+For each score and target separately, we chose the largest discovery contrast
+among all 512 features, breaking ties by lowest index. Silent features could
+win with zero. We evaluated the chosen feature on test images and kept
+negative scores. Using only the first feature gives a zero average across
+targets by construction, since the six contrasts for any fixed feature cancel.
+
+\paragraph{Held-out results.}
+We averaged over runs within target, then equally over targets. Entries give
+the mean and sample SD of five vision seed averages. Counts give searches
+with a positive test score strictly above the 190th smallest of 199 Gaussian
+calibration scores matched by vision seed, target, score and search width.
+We used 200 fresh Gaussian banks per seed for evaluation.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+& \multicolumn{2}{c}{Response size (RMS units)} & \multicolumn{2}{c}{Binary (fraction)}\\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+Bank & Mean $\pm$ SD & Above cutoff & Mean $\pm$ SD & Above cutoff\\
+\midrule
+Learned & $2.981\pm0.281$ & $150/150$ & $0.362\pm0.025$ & $148/150$\\
+Untrained & $0.462\pm0.034$ & $7/150$ & $0.080\pm0.008$ & $10/150$\\
+Fresh Gaussian & $0.447\pm0.007$ & $296/6{,}000$ & $0.076\pm0.001$ & $284/6{,}000$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Even random directions yielded positive average test contrasts after search.
+Within seeds, learned features exceeded their untrained counterparts by
+$2.519\pm0.249$ RMS units and $0.282\pm0.018$ in switching fraction.
+The two scores chose the same learned feature in 126 of 150 searches.
+Learned winners fired on at least 78 of 614 discovery images for response
+size and 64 for binary scoring. Both medians were 146.
+
+Searches share images, models and calibration thresholds. The counts describe
+these searches and cannot estimate reliability. A feature can respond to
+several factors and still score highly. These exploratory results measure
+differential sensitivity in this supervised glyph task and establish neither
+feature meaning nor causal use by the classifier. All decisions were AI-assisted.

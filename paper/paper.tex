@@ -1,0 +1,52 @@
+\documentclass{article}
+\usepackage[preprint]{tmlr}
+\usepackage{graphicx}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage{xurl}
+\usepackage{hyperref}
+\hypersetup{hidelinks,pdftitle={Mirages in the Machine: How Centring Changes What a Vision Feature Retrieves},pdfauthor={Anonymous authors}}
+\title{Mirages in the Machine: How Centring Changes What a Vision Feature Retrieves}
+\author{Anonymous authors}
+\begin{document}
+\maketitle
+\lhead{Research manuscript}
+\input{start}
+\input{freeze}
+\input{related}
+\input{prior}
+\section{Two rankings in one encoder}
+\input{intuition}
+\input{methods}
+\input{effects}
+\input{results}
+\section{Following a feature across centres}
+\input{decomposition}
+\input{example}
+\input{parts}
+\input{switch_results}
+\input{transfer_results}
+\input{ending}
+\paragraph{Reproducibility and disclosure.}
+The accompanying code includes the study plans, model revisions, split identifiers, scores and checks. The main plan was fixed internally before collecting new scores. The breakdown and transfer analyses are exploratory. Sakana AI's AI Scientist v3 and Codex were used for study design, implementation, analysis, verification and writing. This draft has had no independent human verification. We used existing labels and collected no human judgements.
+\clearpage
+\bibliographystyle{tmlr}
+\bibliography{refs,add,prior,data}
+\clearpage
+\appendix
+\section{Complete primary comparison and verification}
+\label{app:cells}
+\input{cells}
+\input{verification}
+\clearpage
+\section{Score identities and controls}
+\input{appendix_theory}
+\input{proof}
+\clearpage
+\input{methodology}
+\clearpage
+\section{Supplementary controlled task}
+\input{glyph_appendix}
+\end{document}

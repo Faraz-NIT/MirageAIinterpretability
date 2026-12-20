@@ -1,0 +1,66 @@
+[
+  {
+    "repo": "Prisma-Multimodal/sae-top_k-64-cls_only-layer_2-hook_resid_post",
+    "revision": "4ca1d7079f312b15cd374b73761ffcf12eef8148",
+    "layer": 2,
+    "token": "cls",
+    "weights_sha256": "c429ce15cbea22e7980715d865c148696b5edda58478d3fc13f2717895189ccf",
+    "config_sha256": "d3243370a553522433567e2458dbc676fd22c2bac3a165d50f4643e47ddd6eed"
+  },
+  {
+    "repo": "Prisma-Multimodal/sae-top_k-64-cls_only-layer_5-hook_resid_post",
+    "revision": "cf8840b023929b709d6c7238b7cdefe97511e967",
+    "layer": 5,
+    "token": "cls",
+    "weights_sha256": "7f8a8cc94034e55882f0269886590e2b5b1cfe49c904a1b82cfbc395d7f8b5cf",
+    "config_sha256": "656c6a4cfd6536d864fcfaa97b65eb1686f51b6a2d898b436f1ccf01aae8a747"
+  },
+  {
+    "repo": "Prisma-Multimodal/sae-top_k-64-cls_only-layer_8-hook_resid_post",
+    "revision": "44707538700459cd0949dd97ba3a7e9d28370e7c",
+    "layer": 8,
+    "token": "cls",
+    "weights_sha256": "a8a182d8b8aee9c36275ef5b5dea508f87fcac018fbee69b1755633342a485ec",
+    "config_sha256": "b7c260a884c45e0b6db79cde0328321365615fb9a03245aa4b8c37eb7826387b"
+  },
+  {
+    "repo": "Prisma-Multimodal/sae-top_k-64-cls_only-layer_11-hook_resid_post",
+    "revision": "73611b78df558947515c213b56be74c3b2be91f0",
+    "layer": 11,
+    "token": "cls",
+    "weights_sha256": "b5148c2409f7c42444d54d922f90db1909a7e4685e6e5c4c2d920279b4785da1",
+    "config_sha256": "d11ee1860a87be0fd3cf16671a488dadd1ae298ab911ce93c6deddb481a618d7"
+  },
+  {
+    "repo": "Prisma-Multimodal/imagenet-sae-top_k-64-patches_only-layer_2-hook_resid_post-64-78",
+    "revision": "f871a47c0b29bf6a98b713dc887d1780939692f5",
+    "layer": 2,
+    "token": "patch",
+    "weights_sha256": "c4b4d5df7dfe193be0671680ce700d2d7d712e1ea2df42402791babed4560d44",
+    "config_sha256": "ff78871a943955af5185b19dfff3b38539711c6061b245f5454aa67119e2cd78"
+  },
+  {
+    "repo": "Prisma-Multimodal/imagenet-sae-top_k-64-patches_only-layer_5-hook_resid_post-64-75",
+    "revision": "20662cd2223f5555f021d22476e0883ce9694ad5",
+    "layer": 5,
+    "token": "patch",
+    "weights_sha256": "f190799f70f4a3127b167c5bd9dd5f767cb13ef5ee38ea3fa3ab5f5fa7f35da7",
+    "config_sha256": "afd28d557844dc6c1e5e27bc240c8fd2dd6764ce3d7cf3533e04f2a9b075f19f"
+  },
+  {
+    "repo": "Prisma-Multimodal/imagenet-sae-top_k-64-patches_only-layer_8-hook_resid_post-64-79",
+    "revision": "a09732f783b239991fe1ba51a45241724cbb98a4",
+    "layer": 8,
+    "token": "patch",
+    "weights_sha256": "ad7d1179e2a12236b3db4fc0e51b161f0df4d009ae989909bc37a483b16940b3",
+    "config_sha256": "680fb53514167c33ba337394e0d021da40df5459b518f9e5256291152dfdb074"
+  },
+  {
+    "repo": "Prisma-Multimodal/imagenet-sae-top_k-64-patches_only-layer_11-hook_resid_post-64-77",
+    "revision": "bc5b696c2348dd7b770755c268011f65d1d7b015",
+    "layer": 11,
+    "token": "patch",
+    "weights_sha256": "30a4a7911079b8b81d6f4b54b8be5c411e440cf6f55c8563d7603eea2c116af3",
+    "config_sha256": "e8c890cb181a0a738d883d38f17a5885e01c32939b2ec20e3e47184217512535"
+  }
+]

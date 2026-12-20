@@ -1,0 +1,79 @@
+\section{Methods}
+\label{sec:origins-methods}
+
+\paragraph{Images and frozen encoders.}
+We ask how changing the input origin affects the ability of a single
+SAE unit to retrieve images of a given class. We split samples from
+three training partitions into disjoint discovery and test sets. Each
+half contains all ten classes, with \(m=500\) images per class for
+CIFAR-10 \citep{krizhevsky2009tiny} and EuroSAT RGB
+\citep{helber2017eurosat}, and \(m=250\) for STL-10
+\citep{coates2011stl}. We use the same images across conditions.
+
+We freeze OpenCLIP ViT-B/32 DataComp.XL \citep{laion2023datacompxl}
+and eight ImageNet-trained Prisma SAEs \citep{joseph2025,prisma2024cls5}.
+At each of blocks 2, 5, 8 and 11, separate encoders read the whole-image summary (CLS token) or the centre of the \(7\times7\) patch grid after the block. Each image supplies one
+768-dimensional row \(x\) per encoder. Whole-image labels assess
+retrieval even for patches. They cannot establish where an object
+appears or how a person would interpret a unit.
+
+\paragraph{Changing the origin.}
+For each panel and encoder we estimate \(\mu\) on discovery images
+alone and use it on both halves. Set \(\delta=\mu-c\).
+For a bank \(V\), we compute \((x-\mu)V+h\), retain the largest 64
+of 49,152 entries per image and apply ReLU, setting all other entries
+to zero. With \(V=W\) we compare discovery and checkpoint centring.
+The latter reproduces the fitted encoder.
+
+For each panel and checkpoint we also draw 19 independent Haar
+orthogonal matrices \(Q\). Each \(V=QW\) changes the orientation of
+the entire bank while preserving column lengths and pairwise angles.
+We reuse it across four arms. The random offset \(u\) has independent
+uniform direction and length \(\|\delta\|_2\).
+
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\hline
+Arm & Intercept \(h\) & What determines the offset \\
+\hline
+\texttt{discovery} & \(\beta\) & No shift from the discovery mean \\
+\texttt{checkpoint} & \(\beta+\delta V\) & Checkpoint centre \(c\) \\
+\texttt{random} & \(\beta+uV\) & Same distance in a random direction \\
+\texttt{effective} & \(\beta+\delta W\) & Original shift for each unit \\
+\hline
+\end{tabular}
+\end{center}
+
+\paragraph{Matched search.}
+Following \citet{klotz2026}, we give controls the same search as the
+learned bank. For each class, arm, bank and scoring rule we select the
+highest-scoring discovery unit, breaking ties by lowest index. We
+evaluate that unit on test images. Winners can differ across arms.
+All rules use \(J=\mathrm{TP}/m-\mathrm{FP}/(9m)\), the difference
+between target and non-target selection rates.
+
+\textbf{Binary (\texttt{j}).}
+Select every image on which the unit fires strictly above zero.
+
+\textbf{Fixed coverage (\texttt{fixed}, primary).}
+Select the \(m\) strongest gated responses per unit, sharing remaining
+slots equally among images tied at the cutoff, including zeros.
+Count these fractional weights in \(J\). We rank test images together
+without their labels, so retrieval is transductive. A frequently
+firing unit can still win by ranking targets highly.
+
+\textbf{Strict sparsity (\texttt{sparse}, secondary).}
+Maximise binary \(J\) among units firing on at most \(m\) discovery
+images, including silent units. Score the winner by binary test \(J\)
+if it fires on at most \(m\) test images. Otherwise assign zero
+without replacement. The penalty changes credit, leaving the activations unchanged. This rule also changes selection and uses binary scoring, so a comparison with fixed coverage cannot isolate the effect of the cap.
+
+\paragraph{Paired comparison.}
+Our primary contrast is held-out \texttt{fixed} \(J\) under
+\texttt{checkpoint} minus that under \texttt{discovery} for the same
+rotation and class. We average equally over classes, draws and
+checkpoints per panel. Positive differences favour the checkpoint
+origin. The other arms probe offset direction and retention of fitted
+intercepts. Monte Carlo variation concerns rotations conditional on
+these images and fits. The learned bank serves as a descriptive
+comparator.

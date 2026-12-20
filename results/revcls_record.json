@@ -1,0 +1,30 @@
+{
+  "gpu": "Tesla T4",
+  "python": "3.13.16",
+  "torch": "2.11.0+cu130",
+  "cuda": "13.0",
+  "numpy": "2.1.3",
+  "scipy": "1.16.3",
+  "commands": [
+    [
+      "run_panel.py",
+      "--token",
+      "cls",
+      "--out",
+      "results/revcls"
+    ]
+  ],
+  "source_sha256": {
+    "assets/fetch.py": "650f596f84872273040d22b46b332e6eba5768d116863929ef2397a4c266156f",
+    "assets/prisma.py": "5be79af38c63a839c52aef80da170b03965b599eb1d661c1a32d9a41ba874c66",
+    "manifest.json": "8d2dd1de4753b2a5c344a0236347fcd562c6078446b1bdb11d0a9031ea86c9c9",
+    "load_prisma.py": "becd2a086ddd458f75a4f5038d5ce67856f5ad2198405eb30944b2c56b77ac6a",
+    "newdata.py": "851fb378849fe22eebfbc2db61c65b070d3dd2ae4027263757e5c4faab9c347b",
+    "run_panel.py": "d1ba0d322d471bb230a71a7b21d6f8140052a2c70d8201a71ffdc51e61d7bb86",
+    "score_revision.py": "8f7ece9753b7f4d7f90c515ad9d87d525b8bedd3fb394c4a67687c421f2f4bd1",
+    "plan.md": "0351508ab5bafe742e6fb6e245f471c196c138ce8d1a56391fe685119c2f2f72",
+    "contract.md": "985ac784f154c6894694ac02688475a96b068173015ca908a2f1a58fc59490c0"
+  },
+  "completed": 1,
+  "seconds": 322.16572308540344
+}

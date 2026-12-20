@@ -1,0 +1,41 @@
+\subsection{Which changes account for the difference?}
+\label{sec:count-matched}
+
+Suppose a change of centre improves the held-out score for a class.
+A different unit may have won on discovery. Even if the same unit won
+twice, it may now fire on more images, or on different images at the
+same frequency. How much of the score change can we account for by
+following each winner across centres?
+
+In this exploratory comparison we hold the encoder bank fixed.
+For each class, separately for binary and fixed-coverage \(J\), let
+\(a\) and \(b\) be the discovery winners under discovery-mean centring
+\(A\) and decoder-bias centring \(B\), respectively. We score both
+units at both centres on the same held-out images.
+
+For each of these four scores \(S\), count the unit's \(r\) strictly
+positive TopK responses. As a reference, give it the \(r\) images
+with the highest values of its own ungated projection, preserving
+their order and sharing cutoff ties equally. Score this assignment
+under the same rule to obtain \(R\). The gap \(S-R\) measures how
+much the images retained by TopK help or hurt the score relative
+to that ranking at the observed count.
+
+\[
+ S(B,b)-S(A,a)
+ = \underbrace{U}_{\text{winner replacement}}
+ + \underbrace{F}_{\text{firing rate}}
+ + \underbrace{G}_{\text{change in gap}} .
+\]
+We average the score difference between winners over centres (\(U\)).
+For each winner we then take the change from \(A\) to \(B\) in
+the reference score and in the gap, averaging each change over
+the two winners (\(F\) and \(G\), Appendix~\ref{app:count-matched}).
+
+Centring preserves each unit's raw image ranking, so only \(r\) can
+change its reference score. Even with \(m\) retrieval slots, a unit
+with \(r<m\) fills the shortfall uniformly from its remaining images.
+Once both centres supply at least \(m\) positives for a given unit,
+its reference always retrieves the raw top \(m\) and its rate
+contribution vanishes. Figure~\ref{fig:example} shows how the terms can cancel. The reference matches one unit at a time and may exceed 64 units per image. The three terms describe
+the score difference without identifying causal mechanisms.

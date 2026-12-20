@@ -1,0 +1,23 @@
+# Workspace files, credentials and model caches
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.env
+.env.*
+!.env.example
+.kaggle/
+kaggle.json
+*.safetensors
+*.pt
+*.pth
+*.parquet
+assets/*.bin
+assets/*.json
+# LaTeX intermediates
+paper/*.aux
+paper/*.log
+paper/*.blg
+paper/*.bbl
+paper/*.out
+paper/*.synctex.gz

@@ -1,0 +1,23 @@
+\paragraph{Why the centre can matter.}
+Let \(x\) be an image representation and let \(W\) contain one column per unit. Write \(\beta=b_{\rm enc}\),
+\(c=b_{\rm dec}\) and \(\mu\) for the encoder bias, decoder bias and
+discovery mean, respectively. At the checkpoint centre the input to
+the gate is
+\[
+  xW+\beta-cW=(x-\mu)W+\underbrace{\beta+(\mu-c)W}_{\text{value at the discovery mean}}.
+\]
+Centring at \(\mu\) leaves just \(\beta\) as the intercept. Each unit gets
+the same shift on every image, so its raw image ranking stays fixed.
+But the shifts differ across units competing for the 64 slots on each
+image. A unit can lose an image to a competitor and keep another on
+which its own raw response was lower.
+
+\paragraph{What a retrieval slot buys.}
+For a class of \(m\) images we give each unit \(m\) retrieval slots.
+Tied images share the remaining slots equally. A unit firing on fewer
+than \(m\) images has to fill the gap from its zeros. Even if every
+firing is correct, firing on half the class in a balanced ten-class
+split earns at most \(9/19\) on the chance-adjusted scale. At the
+other extreme, a unit firing everywhere has binary score zero but can
+earn a perfect retrieval score if the class comes first. Fixed coverage
+equalises the budget while retaining information about response strength.

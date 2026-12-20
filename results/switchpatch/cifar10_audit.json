@@ -1,0 +1,49 @@
+{
+  "dataset": "cifar10",
+  "seed": 723813,
+  "per_class_per_half": 500,
+  "classes": [
+    "airplane",
+    "automobile",
+    "bird",
+    "cat",
+    "deer",
+    "dog",
+    "frog",
+    "horse",
+    "ship",
+    "truck"
+  ],
+  "sources": {
+    "cifar10_old": {
+      "url": "https://huggingface.co/datasets/uoft-cs/cifar10/resolve/0b2714987fa478483af9968de7c934580d0bb9a2/plain_text/test-00000-of-00001.parquet",
+      "sha256": "841389e6f2d64f28bf17310e430aebac20ec3ba611a3c5e231dc93c645ce84de"
+    },
+    "cifar100_old": {
+      "url": "https://huggingface.co/datasets/uoft-cs/cifar100/resolve/aadb3af77e9048adbea6b47c21a81e47dd092ae5/cifar100/test-00000-of-00001.parquet",
+      "sha256": "98776c529bb146a9c791229df74a5cf076be9b43d82dbbd334b6a7788d73dc68"
+    },
+    "cifar10": {
+      "url": "https://huggingface.co/datasets/uoft-cs/cifar10/resolve/0b2714987fa478483af9968de7c934580d0bb9a2/plain_text/train-00000-of-00001.parquet",
+      "sha256": "8428b53a88a11ac374111006708df51469e315a22ac6d66470afd9c78d2ae883"
+    }
+  },
+  "source_rows": 50000,
+  "duplicate_rows": 0,
+  "historical_matches": 1,
+  "eligible_by_class": [
+    5000,
+    5000,
+    5000,
+    5000,
+    5000,
+    4999,
+    5000,
+    5000,
+    5000,
+    5000
+  ],
+  "kept": 10000,
+  "row_id_sha256": "a2aeede71224f08fda64b3782ae0dad6cd5ab6e098c8f098813693c9d2c6b2c0",
+  "rgb_sha256": "90d36a18323fddf75164c343b18681d900b8b51dcc75c3301e1dd9b651705578"
+}

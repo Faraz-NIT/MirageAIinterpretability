@@ -1,0 +1,13 @@
+{
+  "token": "cls",
+  "layer": 5,
+  "panel": "stl10",
+  "delta_norm": 3.752628803253174,
+  "bias_sd": 0.00782998651266098,
+  "effective_sd": 0.07990458607673645,
+  "norm_mean": 0.9664101600646973,
+  "norm_sd": 0.014038036577403545,
+  "x_hash": "831bec3563b5fbfb07df861e0ee08ff947e076a726913ee8df81a7a494b21b6d",
+  "max_affine_error": null,
+  "max_norm_error": 1.7881393432617188e-07
+}

@@ -1,0 +1,9 @@
+\section{Related work}
+
+A TopK sparse autoencoder (SAE) limits how many features can fire on each image. Individual features can still differ greatly in how often they fire across images. \citet{gao2024scaling} document variation in latent firing rates in language models and initialise the SAE input offset at the geometric median. \citet{conerly2025optimization} calibrate individual encoder biases on a data sample to target a common initial firing rate. \citet{simon2026outliers} show how a large activation mean can keep features out of the TopK at initialization. On DINOv3, centring also improves the coherence of highly activating inputs as measured by a separate vision model.
+
+Randomisation can test different parts of an interpretation pipeline. \citet{heap2026automated} train SAEs on both trained and randomised Pythia transformers and find similar automated interpretation scores in many settings. With the language model held fixed, \citet{korznikov2026} find that even SAEs with frozen random encoder directions can support competitive single-latent probes. In a separate audit of language SAE benchmarks, \citet{chanin2026} finds that sparse probing tracks synthetic ground truth better than two intervention metrics at their standard settings.
+
+In vision, \citet{korznikov2026} compare galleries from rare features in trained and randomly initialised CLIP SAEs. \citet{klotz2026} quantify alignment by selecting the latent with the highest binary $F_1$ for each annotated attribute. They also evaluate groups of latents and subtract scores obtained by applying the same search to an untrained SAE. On CUB and COCO, the untrained score rises with dictionary width for both CLIP and DINOv2.
+
+Our controls preserve the relative geometry and biases of a fitted encoder while changing its orientation. We measure how changing the centre alters a matched visual retrieval benchmark and track both discovery winners across the same two centres.

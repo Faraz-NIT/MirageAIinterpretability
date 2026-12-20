@@ -1,0 +1,138 @@
+\section{Reproducing the origin comparisons}
+\label{app:origin-protocol}
+
+\paragraph{Scope.}
+The CIFAR-10 test-set pilot motivated this design. The internal plan
+specified the panels, arms and primary contrast before new SAE scores
+were obtained. It was not externally preregistered. All decisions
+were AI-assisted. The evaluation uses existing labels without human
+validation.
+
+\paragraph{Source rows.}
+The sampling frame is the single training Parquet file in each
+Hugging Face mirror below. The counts precede exclusions.
+\texttt{newdata.py} pins revisions, file lengths and SHA-256 digests
+and checks row counts, label order, RGB mode and dimensions.
+\begin{center}
+\begin{tabular}{@{}llrrr@{}}
+\hline
+Panel & Mirror & Rows & Side in pixels & \(m\) per half \\
+\hline
+CIFAR-10 & \texttt{uoft-cs/cifar10} & 50,000 & 32 & 500 \\
+EuroSAT RGB & \texttt{timm/eurosat-rgb} & 16,200 & 64 & 500 \\
+STL-10 & \texttt{tanganke/stl10} & 5,000 & 96 & 250 \\
+\hline
+\end{tabular}
+\end{center}
+Read in file order with PyArrow and decode with Pillow. Use the
+integer label column, with STL-10 names from the mirror card.
+Hash each unresized RGB byte array in row-major order. Exclude every
+copy of a repeated digest within a pool. For CIFAR-10 also exclude
+matches to either earlier test file, 10,000 rows each from
+\texttt{uoft-cs/cifar10} and \texttt{uoft-cs/cifar100}. This filter
+cannot rule out related scenes, transformed copies or pretraining
+overlap. EuroSAT uses an image split without geographic separation.
+
+Initialise a fresh NumPy PCG64 generator with seed 723813 per panel.
+For labels 0 through 9 in sequence, permute the ascending eligible
+zero-based row IDs. Take the first \(m\) for discovery and the next
+\(m\) for test. Concatenate by half, then class, retaining permutation
+order within class. Compare split CSVs and audit digests first on
+little-endian 64-bit row IDs, then on decoded pixels. JPEG decoding
+can affect EuroSAT pixel comparisons.
+
+\paragraph{Checkpoint choice.}
+The backbone is \texttt{laion/CLIP-ViT-B-32-DataComp.XL-s13B-b90K}.
+For each zero-based block, the Prisma-Multimodal inventory contained
+one matching CLS-only TopK-64 post-residual repository. For patch-only
+SAEs we used the lexicographically first matching ImageNet repository
+at selection time. In block order the final suffixes are 78, 75, 79
+and 77. These suffixes reflect reconstruction performance, so the rule
+can favour lower upstream scores. Patch training settings vary across
+blocks. We treat layer and token comparisons as descriptive.
+\texttt{manifest.json} records the eight repository revisions and
+digests for configurations and weights. Check the backbone, hook,
+token family, normalisation and \(k\) against each configuration.
+CLS files store parameters directly and patch files wrap them under
+\texttt{state\_dict}.
+
+\paragraph{Image and token processing.}
+\texttt{run\_panel.py} uses batches of 96, converts unsigned RGB bytes
+to channel-first floats divided by 255, and passes them to
+\texttt{Prisma.preprocess}. Exact resizing requires this helper from
+\texttt{assets.prisma}. The runner sets the following RGB parameters.
+\[
+\begin{array}{rl}
+\mathrm{mean} & (0.48145466,0.4578275,0.40821073)\\
+\mathrm{standard\ deviation} & (0.26862954,0.26130258,0.27577711)
+\end{array}
+\]
+Stride-32 patch embedding gives a \(7\times7\) grid. Read the residual
+after the MLP addition, before the next block or final LayerNorm.
+Keep token 0 unchanged for CLS. For the centre patch use row-major
+index 24 excluding CLS, hence sequence index 25. For its residual
+\(r\), set \(t=r-\bar r\) across channels and use
+\[
+ x=t\big/\left(\sqrt{\textstyle\sum_{j=1}^{768}t_j^2/767}+10^{-5}\right).
+\]
+There is no spatial averaging. Compute the discovery mean of these
+inputs in float64 and cast back to float32 before centring.
+
+\paragraph{Draws and arithmetic.}
+For token indicator \(T=0\) for CLS and \(1\) for patch, block \(L\),
+panel \(P=0,1,2\) in table order and draw \(i=0,\ldots,18\), seed
+NumPy's \texttt{default\_rng} with
+\[
+ 20480300+100000T+1000L+100P+i .
+\]
+Draw a \(768\times768\) standard Gaussian matrix, compute NumPy QR
+and multiply each column of \(Q\) by the sign of the corresponding
+diagonal of the triangular factor. Draw the next 768 standard normals
+from this generator and divide by their Euclidean norm. Cast both
+outputs to float32, then scale the direction by \(\|\mu-c\|_2\).
+Draw \(-1\) denotes the unrotated bank and uses no random numbers.
+Compute the centred matrix product once per bank and add each
+intercept separately. PyTorch's sorted \texttt{topk} resolves gate
+ties before ReLU. Exact gate ties can depend on the backend. The
+lowest-index rule applies to discovery selection only.
+
+For CPU reproduction use separate fresh processes with one BLAS and
+PyTorch thread and separate output directories. The runner requires
+the asset helpers, Prisma loader, manifest, PyTorch, safetensors,
+NumPy, Pillow and PyArrow.
+\begin{verbatim}
+python run_panel.py --token cls   --device cpu --draws 19 --out cls
+python run_panel.py --token patch --device cpu --draws 19 --out patch
+\end{verbatim}
+
+\paragraph{Scoring and diagnostics.}
+\texttt{score\_revision.py} counts positive entries by unit and label.
+With \(p\) positives and \(a\) target hits, the binary numerator over
+\(9m\) is \(10a-p\). For \(p<m\), fixed coverage credits
+\(a+(m-p)(m-a)/(10m-p)\) target hits. For \(p=m\) it credits \(a\).
+Only units with \(p>m\) require sorting positive values. The scorer
+forms integer numerators and tie sizes before float64 division.
+Use the CSV field \texttt{hard} for aggregation. For sparse winners
+\texttt{test} retains the uncapped binary score for auditing.
+A dense winner has \(p>m\) on the specified half. Discovery firing
+shares \(q_j=p_j/\sum_\ell p_\ell\) give the effective count
+\(1/\sum_j q_j^2\), largest share and minimum number of units accounting
+for half the firings. These describe concentration across units.
+
+\paragraph{Verification boundaries.}
+Archive header and placeholder-loading checks establish tensor layout
+and sizes only. Full file integrity requires matching downloaded bytes
+to the manifest. The runner checks column norms on draw 0 per cell
+(absolute tolerance \(2\times10^{-5}\), relative \(10^{-4}\)).
+It records the maximum discrepancy between direct and recentered
+native preactivations for the first 32 CIFAR-10 images at CLS block 5.
+For both token families it saves IDs, values and labels for all arms
+of CIFAR-10 block 5 on draws \(-1\) and 0 for rescoring. Other banks
+have array digests and score summaries. These checks do not establish
+end-to-end equivalence to upstream training code. Invariance of raw
+within-unit rankings is an algebraic statement in exact arithmetic.
+
+\paragraph{Exploratory follow-ups.}
+The crossed comparison was specified after launching the panel runs and before inspecting their results. For each bank we recomputed both origins, collected the two sets of winners and evaluated their union. The breakdown by silent and active winners was added during review. Sign counts refer to the estimated cell means. In the rotated banks, holding the original unit fixed changed test precision by between \(-42.57\) and \(-0.48\) percentage points across cells. This range describes the observed draws. It is not a simultaneous confidence statement.
+
+We added the midpoint experiment after seeing the primary scores. All three evaluations use the same test images. The midpoint changes only the effective intercept, with the bank, selected index and label fixed. Since precision and fixed \(J\) are affine in expected hits, we can select by the latter counts. We resolve ties in the two-centre mean by comparing exact sums of rational counts near the maximum, then taking the lowest index. We checked all 19,200 rows covering 4,800 class searches and four rules. For CIFAR-10 block 5, both token types and the native and first rotated banks, a separate scorer reconstructed all 160 choices from saved activations and matched all 480 test scores. These checks cover one interpolation and do not test shifts outside the segment joining the two centres.

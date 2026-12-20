@@ -1,0 +1,13 @@
+{
+  "token": "cls",
+  "layer": 8,
+  "panel": "eurosat",
+  "delta_norm": 7.4437127113342285,
+  "bias_sd": 0.008064845576882362,
+  "effective_sd": 0.18197980523109436,
+  "norm_mean": 0.9527837634086609,
+  "norm_sd": 0.017553256824612617,
+  "x_hash": "1a0264d2290cc937a3742002076f425a779bfc40a6dd7138f485e40ebe091ea3",
+  "max_affine_error": null,
+  "max_norm_error": 1.7881393432617188e-07
+}

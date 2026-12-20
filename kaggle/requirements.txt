@@ -1,0 +1,4 @@
+kaggle==2.2.5
+kagglesdk==0.1.40
+six==1.17.0
+python-dotenv==1.2.4

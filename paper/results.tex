@@ -1,0 +1,72 @@
+\section{Results}
+
+Checkpoint centring raised mean held-out fixed-coverage \(J\) for rotated
+banks by \(0.0911\) (paired Monte Carlo SE \(0.0010\)). With ten balanced
+classes, the expected fraction of the \(m\) retrieved images belonging to
+the target class is \(0.1+0.9J\). Thus retrieval precision rose from
+\(26.4\%\) to \(34.6\%\), an \(8.2\) percentage point gain at the same
+retrieval budget.
+
+\begin{table}[!ht]
+\centering
+\caption{Mean held-out \(J\) and counts of dense winners firing on more
+than \(m\) images. Each pair counts the same selections on discovery
+and test, respectively, out of 4,560 class selections per rotated arm
+and 240 per native arm.}
+\label{tab:origin-results}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llrrrrrr@{}}
+\toprule
+& & \multicolumn{3}{c}{Held-out \(J\)} & \multicolumn{3}{c}{Dense winners (discovery/test)} \\
+\cmidrule(lr){3-5}\cmidrule(l){6-8}
+Bank & Origin or offset & Fixed & Binary & Strict & Fixed & Binary & Strict \\
+\midrule
+Rotated & Discovery  & .1825 & .1963 & .1817 & 651/639   & 804/791   & 0/39 \\
+        & Checkpoint & .2736 & .3370 & .2332 & 2178/2155 & 2863/2855 & 0/159 \\
+        & Random     & .2755 & .3367 & .2319 & 2228/2245 & 2835/2841 & 0/197 \\
+        & Effective  & .2642 & .3240 & .2144 & 2779/2775 & 3541/3542 & 0/157 \\
+\midrule
+Native  & Discovery  & .4197 & .4948 & .3396 & 127/129 & 165/165 & 0/11 \\
+        & Checkpoint & .4419 & .5080 & .3174 & 165/168 & 196/196 & 0/9 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The primary difference was positive in all 24 panel, block and token
+combinations (Figure~\ref{fig:effects}). Mean gains were \(0.0374\),
+\(0.0852\), \(0.1205\) and \(0.1213\) at blocks 2, 5, 8 and 11,
+respectively. Gains averaged \(0.1120\) for CLS and \(0.0702\) for
+centre patches. They ranged from \(0.0802\) on EuroSAT through
+\(0.0916\) on STL-10 to \(0.1015\) on CIFAR-10. These cells share images
+or fits. Their signs describe variation across settings, and Monte
+Carlo errors reflect only the random draws with images, splits and
+fits held fixed.
+
+A random displacement of the same length gave nearly the same mean
+fixed score as checkpoint centring. Checkpoint minus random was
+\(-0.0020\) (paired SE \(0.0011\)). Restoring the original effective
+intercepts also improved on discovery centring, but fell \(0.0093\)
+below checkpoint centring (paired SE \(0.0011\)). The observed gain therefore did not require the checkpoint direction. The two offset distributions have matching marginal laws under rotation, but this alone does not force the retrieval scores to agree (Appendix~\ref{app:rotation}).
+
+Dense winners became more common even with fixed coverage
+(Table~\ref{tab:origin-results}). Under checkpoint centring, \(47.3\%\)
+of rotated fixed winners exceeded \(m\) test firings, up from \(14.0\%\).
+The rotated gain was larger for binary \(J\) (\(0.1407\), paired SE
+\(0.00115\)) and smaller under strict sparsity (\(0.0516\), paired SE
+\(0.0013\)), where 21 cells gained and three lost.
+
+Native banks scored higher on average under both origins. One exception is EuroSAT CLS block 2 with checkpoint centring (\(0.4567\) native versus \(0.5143\) rotated, Appendix~\ref{app:cells}). Switching from discovery
+to checkpoint centring raised native fixed \(J\) by \(0.0222\) (18 cells
+gained, six lost) and binary \(J\) by \(0.0132\). The native advantage
+over rotated banks narrowed from \(0.2372\) to \(0.1683\) for fixed
+coverage and from \(0.2985\) to \(0.1710\) for binary scoring.
+
+For strict \(J\), the centring effect reversed sign in native banks
+(\(-0.0223\), ten gains and 14 losses). The native advantage narrowed
+from \(0.1579\) to \(0.0841\). One extra firing beyond \(m\) can erase
+a winner's entire test score. In an exploratory check retaining the
+same sparse winners without this test penalty, the native change
+remained negative (\(-0.0231\)) and the rotated change remained
+positive (\(0.0597\)). These comparisons describe the sampled panels
+and frozen encoders.

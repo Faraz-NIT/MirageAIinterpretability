@@ -1,0 +1,41 @@
+{
+  "dataset": "stl10",
+  "seed": 723813,
+  "per_class_per_half": 250,
+  "classes": [
+    "airplane",
+    "bird",
+    "car",
+    "cat",
+    "deer",
+    "dog",
+    "horse",
+    "monkey",
+    "ship",
+    "truck"
+  ],
+  "sources": {
+    "stl10": {
+      "url": "https://huggingface.co/datasets/tanganke/stl10/resolve/49ae7f94508f7feae62baf836db284306eab0b0f/data/train-00000-of-00001.parquet",
+      "sha256": "b450f19e41454731be0bcddc7093fcf9793fe9b64ea795e6ef18ca77f34c353d"
+    }
+  },
+  "source_rows": 5000,
+  "duplicate_rows": 0,
+  "historical_matches": 0,
+  "eligible_by_class": [
+    500,
+    500,
+    500,
+    500,
+    500,
+    500,
+    500,
+    500,
+    500,
+    500
+  ],
+  "kept": 5000,
+  "row_id_sha256": "617b09d522cf2b92a0c1cecd12b7e359247b0c0f12001dfc61233da834dcb712",
+  "rgb_sha256": "54bb95c27b2e32c113cb108f5f14bd56803b661690f3d44cd025772dd2620290"
+}
